@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 40px auto;
+    max-width: 800px;
+    padding: 0 20px;
+    background-color: #ffffff;
+    color: #687994;
+    line-height: 1.5;
+}
+
+form {
+    background-color: #ffffff;
+    max-width: 400px;
+    padding: 0 0 24px 0;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    margin-top: 14px;
+    font-weight: 500;
+    font-size: 14px;
+    color: #000000;
+}
+
+label:first-of-type {
+    margin-top: 0;
+}
+
+input,
+select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    margin-top: 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    color: #1e293b;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+input:focus,
+select:focus {
+    border-color: #2563eb;
+}
+
+button {
+    margin-top: 16px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+.acoes {
+    display: flex;
+    gap: 8px;
+}
+
+td button {
+    margin-top: 0;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+td button+button {
+    margin-left: 6px;
+}
+
+.btn-editar {
+    background-color: #e0f2fe;
+    color: #06671c;
+}
+
+.btn-editar:hover {
+    background-color: #35f061;
+    color: #ffffff;
+}
+
+.btn-excluir {
+    background-color: #ffe4e6;
+    color: #be123c;
+}
+
+.btn-excluir:hover {
+    background-color: #e11d48;
+    color: #ffffff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+td {
+    padding: 12px 0;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+th {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+tbody tr:hover td {
+    color: #2563eb;
+}

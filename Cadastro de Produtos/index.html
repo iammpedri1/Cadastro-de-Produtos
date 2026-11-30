@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Produtos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2>Cadastro de Produtos</h2>
+
+    <form id="formProduto">
+        <input type="hidden" id="indiceEdicao">
+
+        <label>1. Código do Produto:</label>
+        <input type="text" id="codigo" required>
+
+        <label>2. Nome do Produto:</label>
+        <input type="text" id="nome" required>
+
+        <label>3. Categoria:</label>
+        <select id="categoria" required>
+            <option value="">Selecione...</option>
+            <option value="Alimentos">Alimentos</option>
+            <option value="Bebidas">Bebidas</option>
+            <option value="Eletrônicos">Eletrônicos</option>
+            <option value="Limpeza">Limpeza</option>
+        </select>
+        <label>4. Preço (R$):</label>
+        <input type="number" id="preco" step="0.01" required>
+
+        <label>5. Quantidade em Estoque:</label>
+        <input type="number" id="quantidade" required>
+
+        <label>6. Fornecedor:</label>
+        <input type="text" id="fornecedor">
+
+        <label>7. Data de Validade:</label>
+        <input type="date" id="validade">
+
+        <label>8. Descrição:</label>
+        <input type="text" id="descricao">
+
+        <div class="acoes">
+            <button type="submit">Salvar Produto</button>
+            <button type="button" id="btnEditar">Salvar Edição</button>
+
+        </div>
+    </form>
+    <hr>
+    <h2>Produtos Cadastrados</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Cód.</th>
+                <th>Produto</th>
+                <th>Categoria</th>
+                <th>Preço</th>
+                <th>Qtd.</th>
+                <th>Fornecedor</th>
+                <th>Validade</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="tabelaProdutos">
+        </tbody>
+    </table>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
