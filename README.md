@@ -1,5 +1,7 @@
 # Cadastro de Produtos
 
+[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
+
 Página simples para cadastrar produtos e ver a lista do que foi cadastrado.
 
 Status: projeto de estudo.
@@ -37,3 +39,7 @@ Preencha o formulário com um produto fictício, por exemplo código `001`, nome
 ## Contribuição
 
 Sugestões de melhoria e correções são bem-vindas.
+
+## Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
