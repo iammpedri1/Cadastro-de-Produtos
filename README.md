@@ -1,16 +1,26 @@
-# Cadastro de Produtos Web
+# Cadastro de Produtos
 
-Aplicação web estática para cadastrar e manter produtos, com campos de código, nome, categoria, preço, quantidade, fornecedor, validade e descrição.
+Página simples para cadastrar produtos e ver a lista do que foi cadastrado. Fiz para praticar HTML, CSS e JavaScript.
 
-## Funcionalidades
+## Demonstração
 
-- Criar, editar e excluir produtos.
-- Validar preço, quantidade e unicidade do código.
-- Exibir os registros em uma tabela.
-- Manter uma cópia local dos dados no navegador e sincronizar operações com uma tabela Supabase chamada `produtos`.
+![Demonstração do projeto](docs/demo.svg)
 
-## Executar
+## O que ele faz
 
-Abra `Cadastro de Produtos/index.html` em um navegador moderno. Para sincronização remota, configure uma instância Supabase compatível e a tabela esperada pelo código. Não publique chaves privadas ou credenciais.
+- Cadastra produto com código, nome, categoria, preço, quantidade, fornecedor, validade e descrição
+- Mostra os produtos cadastrados em uma tabela
+- Permite editar e excluir um produto da lista
+- Confere se o preço e a quantidade são válidos e se o código já não foi usado
+- Salva os produtos no navegador e também envia para uma tabela no Supabase
 
-O projeto usa HTML, CSS e JavaScript sem etapa de build.
+## Tecnologias
+
+- HTML
+- CSS
+- JavaScript
+- Supabase
+
+## Como rodar
+
+Abra o arquivo `Cadastro de Produtos/index.html` em um navegador. Não precisa instalar nada.
