@@ -110,12 +110,22 @@ function editarProduto(index) {
     document.getElementById('validade').value = item.validade;
     document.getElementById('descricao').value = item.descricao;
     document.getElementById('indiceEdicao').value = index;
+    formularioProduto.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('nome').focus();
 }
 
 function excluirProduto(index) {
+    if (!confirm('Excluir o produto "' + produtos[index].nome + '"?')) {
+        return;
+    }
     const codigo = produtos[index].codigo;
     produtos.splice(index, 1);
-    document.getElementById('indiceEdicao').value = '';
+    const indiceEdicao = document.getElementById('indiceEdicao').value;
+    if (indiceEdicao === String(index)) {
+        limparFormulario();
+    } else if (indiceEdicao !== '' && Number(indiceEdicao) > index) {
+        document.getElementById('indiceEdicao').value = Number(indiceEdicao) - 1;
+    }
     if (db) db.from('produtos').delete().eq('codigo', codigo).then(verificarErro);
     salvarDados();
     atualizarTabela();
