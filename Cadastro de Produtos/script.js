@@ -1,21 +1,23 @@
 const formularioProduto = document.getElementById('formProduto');
 const tabela = document.getElementById('tabelaProdutos');
 let produtos = [];
-let indiceEmEdicao = null;
-let idEmEdicao = null;
 const produtosjson = localStorage.getItem('produtos');
 const supabaseUrl = 'https://yzalpiayqvujyezuwuot.supabase.co';
 const key = 'sb_publishable_88kOKzgZCdI9A6OA0JXHnw_TzEImfUG';
-const db = supabase.createClient(supabaseUrl, key);
+// Se o script do banco não carregar, a página continua funcionando só com o que está salvo no navegador.
+const db = window.supabase ? supabase.createClient(supabaseUrl, key) : null;
 
 if (produtosjson) {
-    produtos = JSON.parse(produtosjson);
+    try {
+        produtos = JSON.parse(produtosjson);
+    } catch (erro) {
+        produtos = [];
+    }
+    if (!Array.isArray(produtos)) {
+        produtos = [];
+    }
     atualizarTabela();
 }
-
-window.addEventListener('beforeunload', async function () {
-    await salvarDados();
-});
 
 formularioProduto.addEventListener('submit', async function (event) {
     event.preventDefault();
@@ -34,7 +36,7 @@ formularioProduto.addEventListener('submit', async function (event) {
     salvarDados();
     formularioProduto.reset();
     atualizarTabela();
-    verificarErro(await db.from('produtos').insert(paraBanco(produto)));
+    if (db) verificarErro(await db.from('produtos').insert(paraBanco(produto)));
 });
 
 function limparFormulario() {
@@ -42,7 +44,6 @@ function limparFormulario() {
     document.getElementById('indiceEdicao').value = '';
 }
 
-document.getElementById('btnCancelar')?.addEventListener('click', limparFormulario);
 document.getElementById('btnEditar').addEventListener('click', salvarEdicao);
 
 function atualizarTabela() {
@@ -115,7 +116,7 @@ function excluirProduto(index) {
     const codigo = produtos[index].codigo;
     produtos.splice(index, 1);
     document.getElementById('indiceEdicao').value = '';
-    db.from('produtos').delete().eq('codigo', codigo).then(verificarErro);
+    if (db) db.from('produtos').delete().eq('codigo', codigo).then(verificarErro);
     salvarDados();
     atualizarTabela();
 }
@@ -178,7 +179,7 @@ async function salvarEdicao() {
     salvarDados();
     atualizarTabela();
     limparFormulario();
-    verificarErro(await db.from('produtos').update(paraBanco(produtoEditado)).eq('codigo', codigoAntigo));
+    if (db) verificarErro(await db.from('produtos').update(paraBanco(produtoEditado)).eq('codigo', codigoAntigo));
 }
 
 function paraBanco(produto) {
