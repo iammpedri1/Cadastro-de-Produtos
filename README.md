@@ -1,10 +1,8 @@
 # Cadastro de Produtos
 
-[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
-
 Página simples para cadastrar produtos e ver a lista do que foi cadastrado.
 
-Status: projeto de estudo.
+[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
 
 ## Demonstração
 
@@ -34,11 +32,7 @@ Depois, abra o arquivo `index.html` dentro da pasta "Cadastro de Produtos" no na
 
 ## Uso
 
-Preencha o formulário com um produto fictício, por exemplo código `001`, nome "Produto teste", preço `10,00` e quantidade `5`, e salve. O produto aparece na tabela, onde pode ser editado ou excluído.
-
-## Contribuição
-
-Sugestões de melhoria e correções são bem-vindas.
+Exemplo: código `001`, nome "Produto teste", preço `10,00` e quantidade `5`. O produto aparece na tabela, onde pode ser editado ou excluído.
 
 ## Licença
 
