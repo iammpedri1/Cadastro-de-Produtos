@@ -1,6 +1,6 @@
 # Cadastro de Produtos
 
-Página simples para cadastrar produtos e ver a lista do que foi cadastrado. Fiz para praticar HTML, CSS e JavaScript.
+Página simples para cadastrar produtos e ver a lista do que foi cadastrado.
 
 ## Demonstração
 
@@ -12,15 +12,8 @@ Página simples para cadastrar produtos e ver a lista do que foi cadastrado. Fiz
 - Mostra os produtos cadastrados em uma tabela
 - Permite editar e excluir um produto da lista
 - Confere se o preço e a quantidade são válidos e se o código já não foi usado
-- Salva os produtos no navegador e também envia para uma tabela no Supabase
-
-## Tecnologias
-
-- HTML
-- CSS
-- JavaScript
-- Supabase
+- Os produtos cadastrados ficam salvos
 
 ## Como rodar
 
-Abra o arquivo `Cadastro de Produtos/index.html` em um navegador. Não precisa instalar nada.
+Abra o arquivo principal dentro da pasta Cadastro de Produtos no navegador. Não precisa instalar nada.
