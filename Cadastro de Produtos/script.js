@@ -76,13 +76,13 @@ function atualizarTabela() {
 
         const linha = `
             <tr>
-                <td>${item.codigo}</td>
-                <td>${item.nome}</td>
-                <td>${item.categoria}</td>
+                <td>${escaparHtml(item.codigo)}</td>
+                <td>${escaparHtml(item.nome)}</td>
+                <td>${escaparHtml(item.categoria)}</td>
                 <td>${precoFormatado}</td>
-                <td>${item.quantidade}</td>
-                <td>${item.fornecedor}</td>
-                <td>${item.validade}</td>
+                <td>${escaparHtml(item.quantidade)}</td>
+                <td>${escaparHtml(item.fornecedor)}</td>
+                <td>${escaparHtml(item.validade)}</td>
                 <td>
                     <button class="btn-editar" data-index="${index}">Editar</button>
                     <button class="btn-excluir" data-index="${index}">Excluir</button>
@@ -93,6 +93,12 @@ function atualizarTabela() {
     });
 
     atribuirEventosBotoes();
+}
+
+function escaparHtml(texto) {
+    return String(texto ?? '').replace(/[&<>"']/g, function (caractere) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[caractere];
+    });
 }
 
 function atribuirEventosBotoes() {
