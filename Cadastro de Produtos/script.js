@@ -25,33 +25,13 @@ formularioProduto.addEventListener('submit', async function (event) {
         return;
     }
 
-    const precoInput = parseFloat(document.getElementById('preco').value);
+    const produto = lerProdutoDoFormulario();
 
-    const produto = {
-        codigo: document.getElementById('codigo').value,
-        nome: document.getElementById('nome').value,
-        categoria: document.getElementById('categoria').value,
-        preco: parseFloat(document.getElementById('preco').value).toFixed(2),
-        quantidade: document.getElementById('quantidade').value,
-        fornecedor: document.getElementById('fornecedor').value,
-        validade: document.getElementById('validade').value,
-        descricao: document.getElementById('descricao').value
-    };
-
-    if (isNaN(precoInput) || precoInput < 0) {
-        alert('Por favor, insira um preço válido (número positivo).');
-        return;
-    }
-    if (isNaN(produto.quantidade) || produto.quantidade < 0) {
-        alert('Por favor, insira uma quantidade válida (número positivo).');
-        return;
-    }
-    if (produtos.some(function (item) { return item.codigo === produto.codigo; })) {
-        alert('Por favor, insira um código único.');
+    if (!validarProduto(produto, null)) {
         return;
     }
     produtos.push(produto);
-    localStorage.setItem('produtos', JSON.stringify(produtos));
+    salvarDados();
     formularioProduto.reset();
     atualizarTabela();
     verificarErro(await db.from('produtos').insert(paraBanco(produto)));
@@ -146,15 +126,35 @@ function salvarDados() {
 
 function lerProdutoDoFormulario() {
     return {
-        codigo: document.getElementById('codigo').value,
-        nome: document.getElementById('nome').value,
+        codigo: document.getElementById('codigo').value.trim(),
+        nome: document.getElementById('nome').value.trim(),
         categoria: document.getElementById('categoria').value,
         preco: parseFloat(document.getElementById('preco').value).toFixed(2),
         quantidade: document.getElementById('quantidade').value,
-        fornecedor: document.getElementById('fornecedor').value,
+        fornecedor: document.getElementById('fornecedor').value.trim(),
         validade: document.getElementById('validade').value,
-        descricao: document.getElementById('descricao').value
+        descricao: document.getElementById('descricao').value.trim()
     };
+}
+
+function validarProduto(produto, indiceIgnorado) {
+    if (!produto.codigo || !produto.nome) {
+        alert('Por favor, preencha o código e o nome do produto.');
+        return false;
+    }
+    if (isNaN(produto.preco) || produto.preco < 0) {
+        alert('Por favor, insira um preço válido (número positivo).');
+        return false;
+    }
+    if (String(produto.quantidade).trim() === '' || !Number.isInteger(Number(produto.quantidade)) || produto.quantidade < 0) {
+        alert('Por favor, insira uma quantidade válida (número inteiro positivo).');
+        return false;
+    }
+    if (produtos.some(function (item, index) { return item.codigo === produto.codigo && String(index) !== indiceIgnorado; })) {
+        alert('Por favor, insira um código único.');
+        return false;
+    }
+    return true;
 }
 
 async function salvarEdicao() {
@@ -167,19 +167,9 @@ async function salvarEdicao() {
         return;
     }
 
-    const precoInput = parseFloat(document.getElementById('preco').value);
     const produtoEditado = lerProdutoDoFormulario();
 
-    if (isNaN(precoInput) || precoInput < 0) {
-        alert('Por favor, insira um preço válido (número positivo).');
-        return;
-    }
-    if (isNaN(produtoEditado.quantidade) || produtoEditado.quantidade < 0) {
-        alert('Por favor, insira uma quantidade válida (número positivo).');
-        return;
-    }
-    if (produtos.some(function (item, index) { return item.codigo === produtoEditado.codigo && String(index) !== indiceEdicao; })) {
-        alert('Por favor, insira um código único.');
+    if (!validarProduto(produtoEditado, indiceEdicao)) {
         return;
     }
 
