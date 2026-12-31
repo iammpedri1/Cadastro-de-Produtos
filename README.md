@@ -26,7 +26,7 @@ Depois, abra o arquivo `index.html` dentro da pasta "Cadastro de Produtos" no na
 
 ## Uso
 
-Exemplo: código `001`, nome "Produto teste", preço `10,00` e quantidade `5`. O produto aparece na tabela, onde pode ser editado ou excluído.
+Código `001`, café torrado 500 g, categoria Alimentos, R$ 18,90 e 20 unidades: o produto aparece na tabela com esses dados.
 
 ## Licença
 
